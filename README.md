@@ -4,7 +4,7 @@
 
 ## 演示视频
 
-[▶ 观看演示视频](docs/%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91.mp4) —— `docs/演示视频.mp4`（约 20 MB），点击后在 GitHub 页面直接播放；也可以在 [v0.9.7 Release](https://github.com/jackwang010214-code/zhuochong/releases/tag/v0.9.7) 的说明里找到入口。
+[下载演示视频](https://github.com/jackwang010214-code/zhuochong/releases/download/v0.9.7/demo-video.mov)（约 300 MB，`.mov`）—— 也可在 [v0.9.7 Release](https://github.com/jackwang010214-code/zhuochong/releases/tag/v0.9.7) 的「演示视频」章节找到。视频超过 GitHub 单文件 100 MB 限制，作为 Release 附件提供，下载到本地用播放器观看；安装包仍是上面的完整交付包。
 
 ## 0.9.7 原生精简安装向导
 
