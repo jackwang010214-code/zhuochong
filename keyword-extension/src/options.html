@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关键词窗宠 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <img class="hero-pet" src="../assets/pet-body.png" alt="">
+      <div class="hero-text">
+        <h1>关键词窗宠</h1>
+        <p class="sub">在网页里养一只宠物，它替你盯着关键词。</p>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="enabled">
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="card-head">
+          <h2>窗宠形象</h2>
+          <span class="meta" id="pet-meta">显示中</span>
+        </div>
+        <div class="pet-row">
+          <img class="pet-mini" id="pet-mini" src="../assets/pet-body.png" alt="">
+          <div class="pet-copy">
+            <p class="hint" id="pet-hint">关掉形象后，关键词照样会被框出来，只是网页里不再出现这只小宇航员。</p>
+          </div>
+          <button id="pet-toggle" type="button">隐藏窗宠</button>
+        </div>
+
+        <div class="size-row">
+          <label class="size-label" for="pet-size">大小</label>
+          <input type="range" id="pet-size" min="72" max="200" step="4" value="112"
+                 aria-label="窗宠形象大小">
+          <output class="size-val" id="pet-size-val" for="pet-size">112 px</output>
+          <div class="size-presets" id="size-presets">
+            <button type="button" data-size="88">小</button>
+            <button type="button" data-size="112">标准</button>
+            <button type="button" data-size="160">大</button>
+          </div>
+        </div>
+        <p class="hint size-tip">可调范围 72–200 px（约从一枚硬币到半个手掌）。缩放后窗宠会自动留在屏幕内。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>关键词</h2>
+          <span class="meta" id="kw-meta"></span>
+        </div>
+
+        <form class="add-row" id="add-form">
+          <input id="new-kw" type="text" maxlength="40" autocomplete="off" spellcheck="false"
+                 placeholder="输入关键词，回车添加">
+          <button class="primary" type="submit">添加</button>
+        </form>
+
+        <ul class="list" id="list"></ul>
+        <p class="hint">英文忽略大小写；包含关系的词只框最长的那个（「警察」命中后不再单独框「警」）。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>暂停与站点</h2>
+          <span class="meta" id="pause-meta"></span>
+        </div>
+        <div class="btn-row">
+          <button id="pause-30" type="button">暂停 30 分钟</button>
+          <button id="pause-off" type="button">立即恢复</button>
+        </div>
+        <div id="sites" class="sites"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>本地处理</h2>
+        </div>
+        <p class="hint">
+          扫描、匹配、框选全部在你的浏览器里完成：不上传网页文字，不上传关键词，不发起任何网络请求。
+          扩展只申请了 <code>storage</code>（保存设置）与读取网页所需的最少权限。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>关键词窗宠 v0.1.0</span>
+      <button id="reset" class="link" type="button">恢复默认关键词</button>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

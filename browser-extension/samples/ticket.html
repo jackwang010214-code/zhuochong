@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟工单 · 风险提醒测试</title><link rel="stylesheet" href="../ui.css"></head>
+<body><div class="settings"><header><h1>模拟工单工作台</h1><p class="muted">以下全部为合成案例，用于验证插件提醒，不连接真实客服系统。</p></header>
+<main><div class="row"><button data-case="one">投诉机构 · 一级</button><button data-case="two">曝光威胁 · 二级</button><button data-case="three">已曝光 · 三级</button><button data-case="normal">普通咨询</button><button data-case="minor">未成年线索</button></div>
+<section><p id="ticket-id">DEMO-102</p><h2>客户工单正文</h2><article id="ticket-body"><p>不处理我就去Twitter曝光你们。</p></article></section>
+<section><h2>验证方法</h2><p>点击插件图标，在此网站启用后“选择客户正文区域”，点击上方客户文字。再点击各案例按钮，观察疑似风险提示。</p><p class="muted">正文选择器：#ticket-body；工单编号选择器：#ticket-id。此页采用相同网址切换工单，测试结果是否串单。</p><p class="muted">本地模拟API地址：http://127.0.0.1:4173/api/risk/analyze；它调用同一本地规则，仅用于联调。</p></section>
+</main></div><script src="/samples/ticket.js"></script></body></html>

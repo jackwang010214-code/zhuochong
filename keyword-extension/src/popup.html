@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>关键词窗宠</title>
+  <style>
+    :root {
+      --panel: #141b28;
+      --line: rgba(255, 255, 255, .09);
+      --text: #e8f1f7;
+      --muted: #8ba0b3;
+      --accent: #5ae2f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 296px;
+      background:
+        radial-gradient(320px 180px at 100% -20%, rgba(90, 226, 240, .16), transparent 70%),
+        #0c111b;
+      color: var(--text);
+      font: 13px/1.55 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .wrap { padding: 14px; }
+    .head { display: flex; align-items: center; gap: 10px; }
+    .head img { width: 40px; height: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+    .head .t { flex: 1 1 auto; }
+    .head .t b { display: block; font-size: 14px; }
+    .head .t small { color: var(--muted); font-size: 11.5px; }
+    .switch { position: relative; cursor: pointer; }
+    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .track {
+      display: block; width: 42px; height: 24px; border-radius: 999px;
+      background: rgba(255, 255, 255, .1); border: 1px solid var(--line); transition: .18s;
+    }
+    .knob {
+      position: absolute; top: 4px; left: 4px; width: 16px; height: 16px;
+      border-radius: 50%; background: #cfdae3; transition: .18s;
+    }
+    .switch input:checked + .track {
+      background: linear-gradient(180deg, #5ae2f0, #2fb4c8); border-color: rgba(90, 226, 240, .5);
+    }
+    .switch input:checked + .track .knob { transform: translateX(18px); background: #06222b; }
+    .stat {
+      margin: 12px 0 10px; padding: 10px 12px; border-radius: 11px;
+      background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
+      display: flex; align-items: baseline; gap: 8px;
+    }
+    .stat b { font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 11.5px; }
+    .row { display: flex; gap: 8px; }
+    .row.second { margin-top: 8px; }
+    button {
+      flex: 1 1 auto; font: inherit; padding: 8px 10px; border-radius: 9px; cursor: pointer;
+      color: var(--text); background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
+    }
+    button:hover { background: rgba(255, 255, 255, .12); }
+    button.primary {
+      background: linear-gradient(180deg, rgba(90, 226, 240, .9), rgba(40, 170, 195, .9));
+      color: #052028; border-color: rgba(90, 226, 240, .5); font-weight: 700;
+    }
+    .foot { margin-top: 10px; display: flex; justify-content: space-between; color: #61758a; font-size: 11px; }
+    .foot a { color: #7f95a8; text-decoration: none; cursor: pointer; }
+    .foot a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <img src="../assets/pet-body.png" alt="">
+      <div class="t">
+        <b>关键词窗宠</b>
+        <small id="sub">正在运行</small>
+      </div>
+      <label class="switch" title="总开关">
+        <input type="checkbox" id="enabled">
+        <span class="track"><span class="knob"></span></span>
+      </label>
+    </div>
+
+    <div class="stat">
+      <b id="count">–</b>
+      <span id="stat-text">本页命中</span>
+    </div>
+
+    <div class="row">
+      <button id="pause" type="button">暂停 30 分钟</button>
+      <button id="options" class="primary" type="button">关键词设置</button>
+    </div>
+
+    <div class="row second">
+      <button id="pet-toggle" type="button">隐藏窗宠形象</button>
+    </div>
+
+    <div class="foot">
+      <span id="version">v0.1.0</span>
+      <a id="resume" href="#" hidden>恢复提醒</a>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

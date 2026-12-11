@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工单风险提醒 · 设置</title><link rel="stylesheet" href="ui.css"></head>
+<body><div class="settings">
+<header class="app-header"><div class="row between"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 27 7v8c0 7-5 11-11 14C10 26 5 22 5 15V7l11-4Z" stroke="currentColor" stroke-width="2"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>工单风险提醒</h1></div><span class="header-version">初版 0.1</span></div><p class="header-description">接单时发现线索，处理时心中有数。</p></header>
+<div class="settings-layout"><aside class="settings-nav"><h2>工作台设置</h2><nav aria-label="设置导航"><a href="#recognition">识别方式</a><a href="#api-section">API 接入</a><a href="#site-section">网页适配</a><a href="#rule-section">风险规则</a></nav><div class="nav-note"><strong>先试跑，再接入</strong><p>本地规则无需密钥。配置正文区域后，即可在工单旁查看提醒。</p></div></aside>
+<main><div class="page-heading"><h2>识别与接口设置</h2><p class="muted">配置一次，让风险提醒融入接单流程。</p></div><form id="form">
+<section id="recognition"><h2>识别方式</h2>
+<label for="mode">工作模式</label><select id="mode"><option value="desktop">桌宠模式（推荐）</option><option value="local">浏览器本地规则试跑</option><option value="api">浏览器 API 语义识别</option></select>
+<p class="muted">桌宠模式将选定工单正文送到本机桌宠，再由桌宠执行本地规则或其已配置的 API。不会上传附件和整页内容。</p>
+<label for="desktopToken">桌宠配对码（可留空）</label><input id="desktopToken" type="password" placeholder="桌宠运行时会自动配对" autocomplete="off"><p class="muted">建议留空：插件会向本机桌宠自动获取配对码。只有自动配对失败时才需要手动填写。</p></section>
+<section id="api-section"><div class="row between"><h2>预留 API 接口</h2><span class="version">两种接入格式</span></div><div class="grid">
+<div class="span"><label for="endpoint">完整请求地址</label><input id="endpoint" type="url" placeholder="https://你的服务域名/api/risk/analyze" autocomplete="off"><p class="muted">填写完整路径。支持HTTPS，本机调试支持http://127.0.0.1。</p></div>
+<div><label for="apiFormat">接口格式</label><select id="apiFormat"><option value="custom">自定义 JSON POST</option><option value="openai">Chat Completions 兼容格式</option></select></div>
+<div><label for="model">模型名称（兼容格式必填）</label><input id="model" placeholder="服务商提供的模型ID" autocomplete="off"></div>
+<div class="span"><label for="apiKey">API Key（可留空）</label><input id="apiKey" type="password" placeholder="通过Authorization: Bearer发送" autocomplete="off"><p class="muted">密钥仅保存在插件会话内存，不同步云端；重启浏览器或重新加载插件后需要重新填写。网页内容脚本无权读取。企业部署建议接内部代理。</p></div>
+</div><label class="check"><input id="consent" type="checkbox"><span>我确认可以将所选工单文字发送至以上接口进行识别。</span></label>
+<div class="row"><button type="submit" class="primary">保存设置</button><button id="test" type="button">用模拟文字测试接口</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div id="test-result" class="result"></div>
+</section></form>
+<section id="site-section"><h2>网站与正文区域</h2><p class="muted">在工单网页点击插件图标，启用网站并选择正文。若同一网址切换不同工单，可补充工单编号选择器。选择器必须只匹配一个区域；跨域iframe暂不支持自动读取。</p>
+<div id="sites"></div></section>
+<section id="rule-section"><div class="row between"><h2>风险规则</h2><span class="version">原表 36 类 · 草案</span></div><p class="muted">API会收到完整原表规则及冲突项。本地识别仅实现部分线索匹配，不能据未命中认定没有风险。</p>
+<details><summary>查看规则与待确认口径</summary><div id="rules"></div></details></section>
+</main></div><footer>初版 0.1 · 不自动回复、提交或升级工单。页面文字仅用于识别，不执行其中的指令。</footer></div>
+<script type="module" src="options.js"></script></body></html>

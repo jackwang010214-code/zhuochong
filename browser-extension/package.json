@@ -1,0 +1,1 @@
+{"name":"ticket-risk-alert","version":"0.1.0","private":true,"type":"module","scripts":{"demo":"node samples/server.mjs"}}

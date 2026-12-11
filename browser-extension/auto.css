@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+.rp-mark{background:#2f66bd;color:#fff;border-radius:5px;padding:1px 5px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rp-mark.rp-l1{background:#2f66bd}
+.rp-mark.rp-l2{background:#a8641a}
+.rp-mark.rp-l3{background:#b93b48}
+.rp-badge{position:fixed;right:18px;bottom:18px;z-index:2147483645;display:flex;align-items:center;gap:8px;max-width:320px;padding:9px 12px;border:1px solid #d5dbe2;border-radius:10px;background:#fff;color:#1f2328;font:12px/1.5 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;box-shadow:0 8px 24px #1f232826;cursor:pointer;user-select:none}
+.rp-badge:hover{background:#f7f8fa}
+.rp-badge b{font-size:12px}
+.rp-badge span{color:#667085}
+.rp-badge.rp-l1{border-color:#9bbbe0}
+.rp-badge.rp-l2{border-color:#e0b06e}
+.rp-badge.rp-l3{border-color:#e29aa1;background:#fff7f8}
+.rp-badge[hidden]{display:none}

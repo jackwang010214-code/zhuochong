@@ -1,0 +1,43 @@
+{
+  "name": "risk-pet-setup",
+  "version": "0.9.6",
+  "private": true,
+  "description": "工单风险桌宠 · 动画安装向导",
+  "author": "RiskPet",
+  "main": "main.cjs",
+  "build": {
+    "appId": "com.riskpet.setup",
+    "productName": "工单风险桌宠安装向导",
+    "executableName": "RiskPetSetup",
+    "electronVersion": "45.5.0",
+    "electronDist": "../node_modules/electron/dist",
+    "afterExtract": "after-extract.cjs",
+    "directories": {
+      "output": "../animated-release"
+    },
+    "files": [
+      "*.cjs",
+      "*.html",
+      "*.css",
+      "*.js",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../release-build/RiskPet-0.9.6-win.exe",
+        "to": "RiskPet-install.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "../build/icon.ico",
+      "artifactName": "RiskPet-0.9.6-AnimatedSetup.exe"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    },
+    "compression": "normal",
+    "asar": true
+  }
+}

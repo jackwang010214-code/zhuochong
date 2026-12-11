@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'">
+<title>工单风险桌宠 · 安装</title><link rel="stylesheet" href="style.css"></head>
+<body data-stage="welcome">
+  <div class="scene-art" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="titlebar"><div class="identity"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5h18v15H13l-6 4v-4H5Z"/><path d="M9 14a5 5 0 0 1 10 0m-11 1h12m-10 2h8"/></svg><span>工单风险桌宠</span><small id="version">0.9.6</small></div>
+    <div class="window-actions"><button id="minimize" type="button" aria-label="最小化"><svg viewBox="0 0 20 20"><path d="M4 11h12"/></svg></button><button id="close" type="button" aria-label="关闭安装向导"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+  </header>
+  <main class="install-panel" aria-live="polite">
+    <div class="panel-brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5h18v15H13l-6 4v-4H5Z"/><path d="m9 13 5-4 5 4v4H9Z"/></svg><strong>工单风险桌宠</strong><small>v0.9.6</small></div>
+    <div class="panel-top"><span class="small-mark"></span><span id="step-label">准备相伴</span><span id="preview-label" hidden>交互预览</span></div>
+    <div class="state-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="symbol-ring" cx="32" cy="32" r="26"/><path class="symbol-check" d="m19 32 9 9 18-19"/></svg></div>
+    <h1 id="state-title">让陪伴<br>住进你的桌面</h1>
+    <p id="state-description" class="description">接单时帮你留意风险，<br>忙碌时陪你稳稳向前。</p>
+    <div id="welcome-controls">
+      <label for="install-path">安装位置 <span id="disk-space">可用空间：正在读取</span></label>
+      <div class="path-row"><div class="path-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3ZM3 7V5h7l2 2"/></svg><input id="install-path" spellcheck="false" aria-describedby="path-hint" value="D:\Applications\工单风险桌宠"></div><button id="browse" type="button">浏览…</button></div>
+      <p id="path-hint" class="hint" hidden>安装后可从桌面或开始菜单打开。</p>
+      <label class="agreement"><input id="accept" type="checkbox"><span>我已阅读并同意 <button type="button" data-policy="terms">《使用说明》</button> 和 <button type="button" data-policy="privacy">《隐私说明》</button></span></label>
+      <button id="install" class="primary" type="button" disabled>开始安装 <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <details id="custom-options"><summary>自定义安装 <span>⌄</span></summary><p>仅为当前 Windows 用户安装。<br>包含桌面与开始菜单快捷方式。<br>应用所需空间：<span id="required-space">约 406 MB</span>。<br>已有设置和养成记录会保留。</p></details>
+    </div>
+    <div id="installing-controls" hidden>
+      <div class="install-phase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3ZM3 7V5h7l2 2"/></svg><span id="progress-message">正在写入应用文件…</span><b id="progress-percent">安装中</b></div>
+      <div id="progress-track" class="progress-track indeterminate" role="progressbar" aria-label="安装状态"><span id="progress-fill"></span></div>
+      <p class="hint">正在布置小金的新家，请稍候。<br>安装期间请保持此窗口开启。</p>
+      <div class="steps"><span class="done"><i>✓</i>准备就绪</span><span class="active"><i></i>安装应用</span><span><i></i>完成</span></div>
+    </div>
+    <div id="complete-controls" hidden><div class="finish-options"><label><input id="launch-now" type="checkbox" checked>立即启动工单风险桌宠</label><label><input id="auto-start" type="checkbox">开机时自动启动</label></div><button id="launch" class="primary" type="button">立即启动 <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button id="finish" class="text-button" type="button">稍后启动</button></div>
+    <div id="error-controls" hidden><p id="error-message" role="alert"></p><button id="retry" class="primary" type="button">重新选择安装位置</button></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+  </main>
+  <footer class="footer"><span class="footer-line"></span><span>每一张工单，都多一份用心。</span></footer>
+  <nav id="preview-nav" aria-label="安装动画预览" hidden><button data-preview="welcome">欢迎</button><button data-preview="installing">安装中</button><button data-preview="complete">完成</button><button data-preview="error">失败重试</button></nav>
+  <dialog id="policy-dialog"><button id="policy-close" type="button" aria-label="关闭说明">×</button><h2 id="policy-title"></h2><div id="policy-text"></div><button id="policy-done" type="button">我知道了</button></dialog>
+  <script src="renderer.js"></script>
+</body></html>
