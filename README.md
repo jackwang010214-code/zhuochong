@@ -2,6 +2,10 @@
 
 > **下载安装请走这里**：[v0.9.7 完整交付包](https://github.com/jackwang010214-code/zhuochong/releases/tag/v0.9.7) —— 只有一个 zip，解压后就是完整交付目录，看 `先看我.txt` 后双击 `RiskPet-0.9.7-Setup.exe` 即可，不需要拼装任何文件。本仓库存放同一版本的完整源码、素材、安装器构建脚本与质量记录，供查阅和重建；结构、校验值与交付说明见 [docs/发布说明.md](docs/发布说明.md)。
 
+## 演示视频
+
+[▶ 观看演示视频](docs/%E6%BC%94%E7%A4%BA%E8%A7%86%E9%A2%91.mp4) —— `docs/演示视频.mp4`（约 20 MB），点击后在 GitHub 页面直接播放；也可以在 [v0.9.7 Release](https://github.com/jackwang010214-code/zhuochong/releases/tag/v0.9.7) 的说明里找到入口。
+
 ## 0.9.7 原生精简安装向导
 
 安装入口改为 Windows .NET Framework/WPF，不再额外携带 Electron。双窗口修复与体积对比见 `QA-0.9.7.md`；当前安装入口、编译方法与回归探测见 `native-installer/README.md`。`installer/` 保留上一版 HTML 设计预览与测试夹具，不再是发行安装入口。
