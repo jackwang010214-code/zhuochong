@@ -1,6 +1,6 @@
 # 工单风险桌宠 0.9.7
 
-> **关于本仓库**：这里存放 0.9.7 的完整源码、素材、安装器构建脚本与质量记录。约 123 MB 的安装包 `RiskPet-0.9.7-Setup.exe` 超过 GitHub 单文件 100 MB 限制，作为 [Releases](../../releases) 附件发布；仓库结构、校验值与交付说明见 [docs/发布说明.md](docs/发布说明.md)。
+> **关于本仓库**：这里存放 0.9.7 的完整源码、素材、安装器构建脚本与质量记录。约 123 MB 的安装包 `RiskPet-0.9.7-Setup.exe` 超过 GitHub 单文件 100 MB 限制，作为 [Releases](https://github.com/jackwang010214-code/zhuochong/releases/tag/v0.9.7) 附件发布；仓库结构、校验值与交付说明见 [docs/发布说明.md](docs/发布说明.md)。
 
 ## 0.9.7 原生精简安装向导
 
